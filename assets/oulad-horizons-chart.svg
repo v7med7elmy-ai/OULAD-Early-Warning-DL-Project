@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" width="1120" height="330" role="img" aria-label="Early Warning Test ROC-AUC and F1 Progression across Weeks 5 to 20">
+  <defs>
+    <linearGradient id="aucFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="330" rx="16" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="36" y="38" fill="#F8FAFC" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="bold">Early Warning Trajectory · Best Test ROC-AUC &amp; F1 by Cutoff Week</text>
+
+  <g transform="translate(830, 24)" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#CBD5E1">
+    <circle cx="8" cy="6" r="5" fill="#14B8A6"/>
+    <text x="20" y="10">Test ROC-AUC</text>
+    <circle cx="138" cy="6" r="5" fill="#6366F1"/>
+    <text x="150" y="10">Test F1</text>
+  </g>
+
+  <g stroke="#1E293B" stroke-width="1" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">
+    <line x1="92" y1="115.8" x2="1040" y2="115.8"/><text x="80" y="119.8" text-anchor="end">0.90</text>
+    <line x1="92" y1="146.7" x2="1040" y2="146.7"/><text x="80" y="150.7" text-anchor="end">0.85</text>
+    <line x1="92" y1="177.5" x2="1040" y2="177.5"/><text x="80" y="181.5" text-anchor="end">0.80</text>
+    <line x1="92" y1="208.3" x2="1040" y2="208.3"/><text x="80" y="212.3" text-anchor="end">0.75</text>
+    <line x1="92" y1="239.2" x2="1040" y2="239.2"/><text x="80" y="243.2" text-anchor="end">0.70</text>
+  </g>
+
+  <polygon points="190,270 190,182.1 440,152.3 690,131.2 940,113.6 940,270" fill="url(#aucFill)"/>
+  <polyline points="190,182.1 440,152.3 690,131.2 940,113.6" fill="none" stroke="#14B8A6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="190,246.1 440,229.2 690,216.0 940,192.2" fill="none" stroke="#6366F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  
+    <line x1="190" y1="85" x2="190" y2="270" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="190" y="294" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="bold">Week 5</text>
+    <circle cx="190" cy="182.1" r="6.5" fill="#0B1120" stroke="#14B8A6" stroke-width="3"/>
+    <text x="190" y="167.1" text-anchor="middle" fill="#5EEAD4" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.7925</text>
+    <text x="190" y="152.1" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">LSTM</text>
+    <circle cx="190" cy="246.1" r="6.5" fill="#0B1120" stroke="#6366F1" stroke-width="3"/>
+    <text x="190" y="268.1" text-anchor="middle" fill="#A5B4FC" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.6887</text>
+    <text x="190" y="282.1" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">MLPLSTM</text>
+    <line x1="440" y1="85" x2="440" y2="270" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="440" y="294" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="bold">Week 10</text>
+    <circle cx="440" cy="152.3" r="6.5" fill="#0B1120" stroke="#14B8A6" stroke-width="3"/>
+    <text x="440" y="137.3" text-anchor="middle" fill="#5EEAD4" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.8408</text>
+    <text x="440" y="122.30000000000001" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">GRU</text>
+    <circle cx="440" cy="229.2" r="6.5" fill="#0B1120" stroke="#6366F1" stroke-width="3"/>
+    <text x="440" y="251.2" text-anchor="middle" fill="#A5B4FC" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.7162</text>
+    <text x="440" y="265.2" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">GRU</text>
+    <line x1="690" y1="85" x2="690" y2="270" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="690" y="294" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="bold">Week 15</text>
+    <circle cx="690" cy="131.2" r="6.5" fill="#0B1120" stroke="#14B8A6" stroke-width="3"/>
+    <text x="690" y="116.19999999999999" text-anchor="middle" fill="#5EEAD4" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.8750</text>
+    <text x="690" y="101.19999999999999" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">LSTM</text>
+    <circle cx="690" cy="216.0" r="6.5" fill="#0B1120" stroke="#6366F1" stroke-width="3"/>
+    <text x="690" y="238.0" text-anchor="middle" fill="#A5B4FC" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.7376</text>
+    <text x="690" y="252.0" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">MLPLSTM</text>
+    <line x1="940" y1="85" x2="940" y2="270" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="940" y="294" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="bold">Week 20</text>
+    <circle cx="940" cy="113.6" r="6.5" fill="#0B1120" stroke="#14B8A6" stroke-width="3"/>
+    <text x="940" y="98.6" text-anchor="middle" fill="#5EEAD4" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.9036</text>
+    <text x="940" y="83.6" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">MLPLSTM</text>
+    <circle cx="940" cy="192.2" r="6.5" fill="#0B1120" stroke="#6366F1" stroke-width="3"/>
+    <text x="940" y="214.2" text-anchor="middle" fill="#A5B4FC" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold">0.7761</text>
+    <text x="940" y="228.2" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">CNNHybrid</text>
+</svg>

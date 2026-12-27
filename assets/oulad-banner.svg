@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="OULAD Early Warning System — Multimodal Student Risk Telemetry">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="titleG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#C7D2FE"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="accentG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="safeArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="riskArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.28"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect width="1200" height="340" rx="20"/>
+    </clipPath>
+    <clipPath id="chartClip">
+      <rect x="700" y="42" width="456" height="256" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <circle cx="180" cy="170" r="260" fill="url(#glowL)"/>
+
+    <g transform="translate(52, 54)">
+      <rect x="0" y="0" width="290" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4.5" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="18.5" fill="#E2E8F0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="bold" letter-spacing="0.6">OULAD · ZERO-LEAKAGE ENGINE</text>
+
+      <text x="0" y="88" fill="url(#titleG)" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="46" font-weight="bold">Early Warning AI</text>
+      <text x="0" y="124" fill="#E2E8F0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20">Multimodal Deep Learning for Student Risk Detection</text>
+
+      <rect x="0" y="144" width="160" height="4" rx="2" fill="url(#accentG)"/>
+
+      <text x="0" y="178" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14.5">Predicts academic failure &amp; dropout as early as Week 5 from</text>
+      <text x="0" y="200" fill="#94A3B8" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14.5">10.65M VLE click logs + static demographics with 5-seed rigor.</text>
+
+      <g transform="translate(0, 224)" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="bold">
+        <rect x="0" y="0" width="144" height="32" rx="8" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.7"/>
+        <text x="72" y="20.5" text-anchor="middle" fill="#A5B4FC">29,496 Active</text>
+
+        <rect x="156" y="0" width="160" height="32" rx="8" fill="#1E293B" stroke="#06B6D4" stroke-opacity="0.7"/>
+        <text x="236" y="20.5" text-anchor="middle" fill="#67E8F9">6 Models · 120 Runs</text>
+
+        <rect x="328" y="0" width="164" height="32" rx="8" fill="#1E293B" stroke="#14B8A6" stroke-opacity="0.7"/>
+        <text x="410" y="20.5" text-anchor="middle" fill="#5EEAD4">0.9036 Test AUC</text>
+      </g>
+    </g>
+
+    <g>
+      <rect x="700" y="42" width="456" height="256" rx="14" fill="#0B1224" stroke="#334155" stroke-width="1.4"/>
+      <rect x="700" y="42" width="456" height="34" rx="14" fill="#111C33"/>
+      <rect x="700" y="64" width="456" height="12" fill="#111C33"/>
+      <circle cx="720" cy="59" r="4.5" fill="#F43F5E" opacity="0.85"/>
+      <circle cx="735" cy="59" r="4.5" fill="#F59E0B" opacity="0.85"/>
+      <circle cx="750" cy="59" r="4.5" fill="#10B981" opacity="0.85"/>
+      <text x="768" y="63" fill="#94A3B8" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="bold">EARLY_WARNING_TELEMETRY · W0 to W20</text>
+
+      <g stroke="#334155" stroke-width="1" stroke-dasharray="4 4">
+        <line x1="795" y1="86" x2="795" y2="262"/>
+        <line x1="885" y1="86" x2="885" y2="262"/>
+        <line x1="975" y1="86" x2="975" y2="262"/>
+        <line x1="1065" y1="86" x2="1065" y2="262"/>
+      </g>
+
+      <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">
+        <text x="795" y="280">W5</text>
+        <text x="885" y="280">W10</text>
+        <text x="975" y="280">W15</text>
+        <text x="1065" y="280" fill="#5EEAD4" font-weight="bold">W20</text>
+      </g>
+
+      <path d="M 720 120 Q 755 102, 795 132 T 885 148 T 975 138 T 1065 118 T 1138 130 L 1138 260 L 720 260 Z" fill="url(#safeArea)"/>
+      <path d="M 720 120 Q 755 102, 795 132 T 885 148 T 975 138 T 1065 118 T 1138 130" fill="none" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/>
+
+      <path d="M 720 184 Q 755 170, 795 204 T 885 224 T 975 236 T 1065 242 T 1138 248 L 1138 260 L 720 260 Z" fill="url(#riskArea)"/>
+      <path d="M 720 184 Q 755 170, 795 204 T 885 224 T 975 236 T 1065 242 T 1138 248" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+
+      <g clip-path="url(#chartClip)">
+        <rect x="700" y="78" width="56" height="184" fill="url(#scanGrad)">
+          <animate attributeName="x" values="670;1130;670" dur="7s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <circle cx="885" cy="224" r="5" fill="#F59E0B">
+        <animate attributeName="r" values="4;7;4" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="885" cy="224" r="11" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.6">
+        <animate attributeName="r" values="6;16;6" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <g transform="translate(722, 90)" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="bold">
+        <rect x="0" y="0" width="96" height="22" rx="6" fill="#134E4A" fill-opacity="0.7" stroke="#14B8A6" stroke-opacity="0.5"/>
+        <circle cx="12" cy="11" r="3.5" fill="#2DD4BF"/>
+        <text x="22" y="14.5" fill="#99F6E4">Safe Cohort</text>
+
+        <rect x="106" y="0" width="114" height="22" rx="6" fill="#451A03" fill-opacity="0.75" stroke="#F59E0B" stroke-opacity="0.6"/>
+        <circle cx="118" cy="11" r="3.5" fill="#FBBF24"/>
+        <text x="128" y="14.5" fill="#FDE68A">At-Risk Signal</text>
+      </g>
+    </g>
+
+    <rect x="1" y="1" width="1198" height="338" rx="19" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </g>
+</svg>

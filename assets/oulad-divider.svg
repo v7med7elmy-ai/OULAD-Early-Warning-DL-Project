@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 44" width="1200" height="44" role="img" aria-label="Animated Section Divider">
+  <defs>
+    <linearGradient id="dl" gradientUnits="userSpaceOnUse" x1="60" y1="22" x2="564" y2="22">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="dr" gradientUnits="userSpaceOnUse" x1="636" y1="22" x2="1140" y2="22">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="585" y1="7" x2="615" y2="37">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="60" y="21" width="504" height="2" rx="1" fill="url(#dl)"/>
+  <rect x="636" y="21" width="504" height="2" rx="1" fill="url(#dr)"/>
+
+  <circle cx="560" cy="22" r="2.6" fill="#818CF8" opacity="0">
+    <animate attributeName="cx" values="560;110" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0.8;0" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="640" cy="22" r="2.6" fill="#2DD4BF" opacity="0">
+    <animate attributeName="cx" values="640;1090" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0.8;0" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <g>
+    <circle cx="600" cy="22" r="15" fill="none" stroke="url(#rg)" stroke-width="1.8" stroke-dasharray="10 6" stroke-linecap="round"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 600 22" to="360 600 22" dur="7s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <rect x="593" y="15" width="14" height="14" rx="2" fill="none" stroke="#06B6D4" stroke-width="1.5"/>
+    <animateTransform attributeName="transform" type="rotate" from="360 600 22" to="0 600 22" dur="4.8s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="600" cy="22" r="3" fill="#14B8A6">
+    <animate attributeName="r" values="2.4;3.6;2.4" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
