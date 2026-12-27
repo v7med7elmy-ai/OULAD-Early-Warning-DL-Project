@@ -1,39 +1,110 @@
-# OULAD Early Warning System — Deep Learning Student Risk Prediction
+<div align="center">
 
-An end-to-end, leakage-free **PyTorch Deep Learning** pipeline for early prediction of at-risk students (`Fail` / `Withdrawn` vs. `Pass` / `Distinction`) on 100% of the **Open University Learning Analytics Dataset (OULAD)**, paired with an interactive **Streamlit** student portal (*My Study Space*) for live multi-seed ensemble inference.
+<!-- Animated Wave Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4F46E5,50:7C3AED,100:06B6D4&height=230&section=header&text=OULAD%20Early%20Warning&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Deep%20Learning%20Student%20Risk%20Prediction%20%26%20Live%20Streamlit%20Portal&descAlignY=62&descSize=17" width="100%" />
+
+<!-- Animated Typing Subtitle -->
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=6366F1&center=true&vCenter=true&width=820&lines=10.65M+VLE+Events+%E2%86%92+Zero-Leakage+PyTorch+Pipeline;6+Deep+Learning+Models+%C3%97+5+Seeds+%3D+120+Checkpoints;Early+Warning+at+Weeks+5+%E2%80%A2+10+%E2%80%A2+15+%E2%80%A2+20+(ROC-AUC+0.9036);Live+5-Seed+Ensemble+Inference+via+Streamlit+Portal" alt="Typing SVG" />
+</a>
+
+<br/>
+
+<!-- Tech Stack Badges -->
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)
+
+<br/>
+
+<!-- Highlight Metric Badges -->
+![Peak ROC-AUC](https://img.shields.io/badge/Peak_Test_ROC--AUC-0.9036-10B981?style=flat-square&logo=chartdotjs&logoColor=white)
+![Peak F1](https://img.shields.io/badge/Peak_Test_F1-0.7761-6366F1?style=flat-square&logo=target&logoColor=white)
+![Data Scale](https://img.shields.io/badge/Active_Enrollments-29,496-8B5CF6?style=flat-square&logo=databricks&logoColor=white)
+![Leakage Free](https://img.shields.io/badge/Data_Leakage-0%25_Guaranteed-06B6D4?style=flat-square&logo=shield&logoColor=white)
+
+</div>
 
 ---
 
-## Kaggle Notebooks & Artifacts
+## ✨ Overview
 
-Large raw CSV files (`10.65M` VLE rows), preprocessed PyTorch tensors (`.pt`), and trained model checkpoints (`120` multi-seed `.pt` files) are hosted on Kaggle:
-
-| Component | Description | Kaggle Link |
-| :--- | :--- | :--- |
-| **Raw Dataset** | Open University Learning Analytics Dataset (OULAD) | [vjcalling/ouladdata](https://www.kaggle.com/datasets/vjcalling/ouladdata) |
-| **Team 1 — Data Engineering** | EDA, weekly VLE & assessment aggregation, leak-free splits & scaling | [Team 1 Notebook](https://www.kaggle.com/code/abdosbky/notebook531ca66678) |
-| **Team 2 — Training Engine & Baselines** | Unified PyTorch trainer + 5-seed runs for MLP, GRU, LSTM, Bi-GRU | [Team 2 Vol. 2 Notebook](https://www.kaggle.com/code/vmmaryasser/team-2-r-l-vol2) |
-| **Team 3 — Hybrid Models** | Masked `CNNHybrid` (1D-CNN + MLP) & `HybridMLPLSTM` (5-seed runs) | [Team 3 Combined Notebook](https://www.kaggle.com/code/vmmaryasser/team-3-dl) |
-| **Interactive GUI** | Streamlit app (*My Study Space*) with live 5-seed ensemble inference | [GUI Notebook](https://www.kaggle.com/code/rokayaalaaa78/guinotebook) |
+An end-to-end, **strictly leakage-free PyTorch Deep Learning** pipeline for **Early Warning prediction of at-risk students** (`Fail` / `Withdrawn` vs. `Pass` / `Distinction`) on 100% of the **Open University Learning Analytics Dataset (OULAD)** — paired with an interactive **Streamlit** portal (*My Study Space*) that runs live **5-Seed Ensemble** inference and weekly explainability.
 
 ---
 
-## Leakage-Free Early Warning Design
+## 🧠 System Architecture
 
-To ensure clinically honest evaluation at Early Warning horizons (**Weeks 5, 10, 15, and 20**):
-
-1. **Zero Student Overlap:** `70% Train / 15% Val / 15% Test` split strictly grouped by `id_student` and stratified on target (`SEED = 42`).
-2. **Pre-Course & Mid-Course Withdrawal Filtering:**
-   - Removed `3,097` students who withdrew on or before Day `0`, leaving **29,496** active student-course enrollments (`26,358` unique students; `47.8%` At-Risk).
-   - At each Early Warning cutoff `max_week = k`, `OULADDataset` masks all weeks `> k` and excludes students who had already officially withdrawn before day `7 * k` (`unreg_day >= 7 * k`).
-3. **Train-Only Scaling & Causal Features:** `log1p` + `StandardScaler` fit exclusively on valid (`mask == True`) training timesteps. Cumulative features use causal `cumsum`; `Exam` rows and `date_unregistration` are excluded from model inputs.
-4. **Validation-Only Threshold Selection:** Decision thresholds are tuned for best F1 on `val.pt` only and evaluated once on `test.pt` across **5 random seeds** (`[42, 100, 2024, 7, 99]`).
+```mermaid
+flowchart LR
+    A[(OULAD Raw Data<br/>10.65M VLE Rows)] --> B[Team 1: Data Pipeline<br/>Weekly Aggregation &<br/>Leak-Free Masking]
+    B --> C[Team 2: Baselines<br/>MLP • GRU • LSTM • Bi-GRU<br/>80 Runs / 5 Seeds]
+    B --> D[Team 3: Hybrids<br/>CNNHybrid • MLPLSTM<br/>40 Runs / 5 Seeds]
+    C --> E[Unified Evaluation<br/>Val-Only Thresholding<br/>Weeks 5 • 10 • 15 • 20]
+    D --> E
+    E --> F[🚀 Streamlit GUI<br/>My Study Space<br/>Live 5-Seed Ensemble]
+```
 
 ---
 
-## Final Test Results (Mean ± Std over 5 Seeds)
+## 🔗 Kaggle Notebooks & Pretrained Artifacts
 
-All models share the exact same data tensors (`X_seq: [N, 40, 18]`, `X_static: [N, 49]`, `mask: [N, 40]`), training engine (`AdamW`, dynamic `pos_weight`, early stopping), and 5 seeds:
+> Raw CSVs (`10.65M` rows), preprocessed PyTorch tensors (`.pt`), and `120` trained model checkpoints (`*_best.pt`) are hosted on Kaggle:
+
+| Stage | Component | Description | Link |
+| :---: | :--- | :--- | :---: |
+| 🗄️ | **Raw Dataset** | Open University Learning Analytics Dataset (OULAD) | [![Kaggle](https://img.shields.io/badge/Dataset-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/vjcalling/ouladdata) |
+| ⚙️ | **Team 1 — Data Engineering** | EDA, weekly VLE & assessment tensors, leak-free splits & scaling | [![Kaggle](https://img.shields.io/badge/Notebook-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/code/abdosbky/notebook531ca66678) |
+| 🔥 | **Team 2 — Training Engine** | Unified PyTorch trainer + 5-seed runs (`MLP`, `GRU`, `LSTM`, `Bi-GRU`) | [![Kaggle](https://img.shields.io/badge/Notebook-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/code/vmmaryasser/team-2-r-l-vol2) |
+| 🧬 | **Team 3 — Hybrid Models** | Masked `CNNHybrid` (1D-CNN + MLP) & `HybridMLPLSTM` (5-seed runs) | [![Kaggle](https://img.shields.io/badge/Notebook-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/code/vmmaryasser/team-3-dl) |
+| 🖥️ | **Interactive GUI** | Streamlit portal (*My Study Space*) with live 5-seed ensemble inference | [![Kaggle](https://img.shields.io/badge/Notebook-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/code/rokayaalaaa78/guinotebook) |
+
+---
+
+## 🛡️ Zero-Leakage Early Warning Protocol
+
+<table>
+  <tr>
+    <td width="50%">
+      <b>🔒 1. Zero Student Overlap</b><br/>
+      <code>70% Train / 15% Val / 15% Test</code> split strictly grouped by <code>id_student</code> and stratified on target (<code>SEED = 42</code>).
+    </td>
+    <td width="50%">
+      <b>⏱️ 2. Mid-Course Withdrawal Filtering</b><br/>
+      Removed <code>3,097</code> day-0 withdrawals (<code>29,496</code> active rows; <code>47.8%</code> At-Risk). At cutoff <code>max_week = k</code>, weeks <code>&gt; k</code> are masked and students who withdrew before day <code>7*k</code> are dropped.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <b>📐 3. Train-Only Scaling & Causal Features</b><br/>
+      <code>log1p</code> + <code>StandardScaler</code> fit exclusively on valid (<code>mask == True</code>) training timesteps. Cumulative features use causal <code>cumsum</code>; <code>Exam</code> rows &amp; <code>date_unregistration</code> are excluded from inputs.
+    </td>
+    <td width="50%">
+      <b>🎯 4. Validation-Only Thresholds</b><br/>
+      Decision thresholds are tuned for best F1 on <code>val.pt</code> only and evaluated once on <code>test.pt</code> across <b>5 random seeds</b> (<code>[42, 100, 2024, 7, 99]</code>).
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📊 Final Test Results (Mean ± Std over 5 Seeds)
+
+All 6 models share the exact same tensors (`X_seq: [N, 40, 18]`, `X_static: [N, 49]`, `mask: [N, 40]`), unified `AdamW` training engine with dynamic `pos_weight`, and 5 random seeds:
+
+| Horizon | Best Baseline (Team 2) | Team 3 `CNNHybrid` | Team 3 `MLPLSTM` | Peak ROC-AUC |
+| :---: | :---: | :---: | :---: | :---: |
+| **Week 5** | `0.6866 ± 0.0046` *(LSTM)* | `0.6855 ± 0.0048` | **`0.6887 ± 0.0026`** | `0.7925` |
+| **Week 10** | **`0.7162 ± 0.0031`** *(GRU)* | `0.7125 ± 0.0055` | `0.7089 ± 0.0041` | `0.8408` |
+| **Week 15** | `0.7372 ± 0.0078` *(LSTM)* | `0.7327 ± 0.0034` | **`0.7376 ± 0.0055`** | `0.8750` |
+| **Week 20** | `0.7759 ± 0.0044` *(LSTM)* | **`0.7761 ± 0.0030`** | `0.7720 ± 0.0074` | **`0.9036`** |
+
+<details>
+<summary><b>📈 Click to expand full Test Metrics Table (F1, Recall, Precision, PR-AUC, ROC-AUC)</b></summary>
+<br/>
 
 | Week | Model | F1 | Recall | Precision | PR-AUC | ROC-AUC |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -50,35 +121,41 @@ All models share the exact same data tensors (`X_seq: [N, 40, 18]`, `X_static: [
 | **20** | Team 3 CNNHybrid | **`0.7761 ± 0.0030`** | `0.7543 ± 0.0166` | `0.7998 ± 0.0164` | `0.8788 ± 0.0018` | `0.9012 ± 0.0012` |
 | **20** | Team 3 MLPLSTM | `0.7720 ± 0.0074` | `0.7360 ± 0.0239` | `0.8125 ± 0.0168` | **`0.8827 ± 0.0020`** | **`0.9036 ± 0.0017`** |
 
-### Validation Performance Across Early Warning Horizons
+</details>
 
-![Validation F1, PR-AUC, and ROC-AUC by Week](results/team3_vs_team2_validation.png)
+<br/>
+
+<div align="center">
+  <img src="results/team3_vs_team2_validation.png" alt="Validation Performance Across Early Warning Horizons" width="95%" />
+  <br/>
+  <sub><i>Validation F1, PR-AUC, and ROC-AUC across Weeks 5, 10, 15, and 20 (Mean ± Std over 5 Seeds)</i></sub>
+</div>
 
 ---
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 oulad-early-warning/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── docs/
-│   ├── DATA_CONTRACT.md                  # Tensor shapes, dtypes, and split guarantees
+├── 📄 README.md                          # Project overview, benchmarks & setup
+├── 📄 requirements.txt                   # Python dependencies
+├── 📄 .gitignore                         # Excludes heavy .pt, .npz, .pkl & raw CSVs
+├── 📂 docs/
+│   ├── DATA_CONTRACT.md                  # Tensor shapes, dtypes & split guarantees
 │   └── EDA_NOTES.md                      # Dataset audit & exploratory findings
-├── shared/
-│   ├── config.py                         # Unified seeds, feature dimensions, and paths
+├── 📂 shared/
+│   ├── config.py                         # Unified seeds, feature dimensions & paths
 │   └── dataset.py                        # PyTorch OULADDataset & Early Warning masking
-├── notebooks/
+├── 📂 notebooks/
 │   ├── 01_data_pipeline.ipynb            # Team 1: Preprocessing & tensor export
 │   ├── 02_baselines_engine.ipynb         # Team 2: Training engine & MLP/GRU/LSTM/Bi-GRU
 │   └── 03_hybrid_models.ipynb            # Team 3: CNNHybrid & HybridMLPLSTM
-├── app/
+├── 📂 app/
 │   ├── .streamlit/config.toml            # Custom light indigo UI theme
-│   ├── roadmap_app.py                    # Main Streamlit app (progress, risk, explorer)
+│   ├── roadmap_app.py                    # Main Streamlit portal (progress, risk, explorer)
 │   ├── risk_page.py                      # PyTorch models & 5-seed ensemble inference
 │   └── guinotebook.ipynb                 # Kaggle launcher with Cloudflare Tunnel
-└── results/
+└── 📂 results/
     ├── eda_plots/                        # 9 EDA charts from Team 1
     ├── team2_all_weeks_individual.csv    # 80 validation runs (Team 2)
     ├── team2_all_weeks_summary.csv       # Mean ± std summary (Team 2)
@@ -89,22 +166,38 @@ oulad-early-warning/
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
-### Option A: Run on Kaggle (Recommended)
-1. Open the [GUI Notebook](https://www.kaggle.com/code/rokayaalaaa78/guinotebook) and click **Copy & Edit** (requires Kaggle phone verification to enable **Internet On**).
-2. Ensure all 4 Kaggle inputs are attached: raw OULAD data + outputs of Team 1, Team 2, and Team 3 notebooks.
-3. Run cells in order (`1 -> 2 -> 3 -> 6 -> 4`) and open the printed `trycloudflare.com` URL.
+<details open>
+<summary><b>Option A — Run Locally (Streamlit GUI, No Kaggle Phone Verification Needed)</b></summary>
 
-### Option B: Run the Streamlit GUI Locally (No Kaggle Phone Verification Needed)
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Download the raw OULAD CSVs plus the Team 1 (`.pt`), Team 2 (`*_best.pt`, CSVs), and Team 3 (`*_best.pt`, CSVs) outputs from the Kaggle links above into a local `./data/` directory.
-3. Launch the app:
-   ```bash
-   cd app
-   streamlit run roadmap_app.py
-   ```
-   *(Optionally set `OULAD_DATA_DIR=/path/to/your/data` if storing files outside `./data/`.)*
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/oulad-early-warning.git
+cd oulad-early-warning
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Place OULAD raw CSVs + Team 1/2/3 Kaggle outputs inside ./data/
+# 4. Launch My Study Space
+cd app
+streamlit run roadmap_app.py
+```
+</details>
+
+<details>
+<summary><b>Option B — Run on Kaggle with Cloudflare Tunnel</b></summary>
+
+1. Open the [GUI Notebook](https://www.kaggle.com/code/rokayaalaaa78/guinotebook) and click **Copy & Edit** (enable **Internet On**).
+2. Attach all 4 Kaggle inputs: `vjcalling/ouladdata` + outputs of Team 1, Team 2, and Team 3 notebooks.
+3. Run cells in order (`1 -> 2 -> 3 -> 6 -> 4`) and open the generated `trycloudflare.com` link.
+
+</details>
+
+---
+
+<!-- Animated Wave Footer -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:7C3AED,100:4F46E5&height=120&section=footer" width="100%" />
+</div>
