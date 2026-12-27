@@ -1,0 +1,87 @@
+<svg width="1000" height="260" viewBox="0 0 1000 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1000" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .title { font: 800 40px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #F8FAFC; letter-spacing: 0.5px; }
+      .subtitle { font: 500 16px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #94A3B8; letter-spacing: 1.5px; }
+      .pill-text { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #E0E7FF; letter-spacing: 0.8px; }
+      .pulse { animation: pulseAnim 3.2s ease-in-out infinite; transform-origin: center; }
+      .float1 { animation: floatAnim 5s ease-in-out infinite; }
+      .float2 { animation: floatAnim 6.5s ease-in-out infinite reverse; }
+      .dash { stroke-dasharray: 8 6; animation: dashAnim 18s linear infinite; }
+      @keyframes pulseAnim { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+      @keyframes floatAnim { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes dashAnim { to { stroke-dashoffset: -140; } }
+    </style>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="1000" height="260" rx="20" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="998" height="258" rx="19" stroke="url(#accentGrad)" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="190" cy="130" r="140" fill="url(#glow1)" class="pulse"/>
+  <circle cx="820" cy="130" r="150" fill="url(#glow2)" class="pulse"/>
+
+  <!-- Subtle Neural Network Lines (Left & Right) -->
+  <g stroke="#6366F1" stroke-opacity="0.28" stroke-width="1.2" class="dash">
+    <line x1="65" y1="70" x2="145" y2="115"/>
+    <line x1="65" y1="190" x2="145" y2="115"/>
+    <line x1="65" y1="70" x2="145" y2="175"/>
+    <line x1="145" y1="115" x2="215" y2="145"/>
+    <line x1="145" y1="175" x2="215" y2="145"/>
+    <line x1="785" y1="115" x2="855" y2="75"/>
+    <line x1="785" y1="115" x2="855" y2="175"/>
+    <line x1="855" y1="75" x2="935" y2="125"/>
+    <line x1="855" y1="175" x2="935" y2="125"/>
+  </g>
+
+  <!-- Floating Neural Nodes -->
+  <g class="float1">
+    <circle cx="65" cy="70" r="5" fill="#818CF8"/>
+    <circle cx="145" cy="115" r="6" fill="#06B6D4"/>
+    <circle cx="65" cy="190" r="4" fill="#6366F1"/>
+    <circle cx="855" cy="75" r="5" fill="#06B6D4"/>
+    <circle cx="935" cy="125" r="6" fill="#818CF8"/>
+  </g>
+  <g class="float2">
+    <circle cx="145" cy="175" r="4.5" fill="#A5B4FC"/>
+    <circle cx="215" cy="145" r="5" fill="#38BDF8"/>
+    <circle cx="785" cy="115" r="5.5" fill="#6366F1"/>
+    <circle cx="855" cy="175" r="4.5" fill="#38BDF8"/>
+  </g>
+
+  <!-- Top Pill Badge -->
+  <rect x="355" y="34" width="290" height="28" rx="14" fill="#312E81" stroke="#6366F1" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="375" cy="48" r="4" fill="#22D3EE" class="pulse"/>
+  <text x="508" y="52" text-anchor="middle" class="pill-text">PYTORCH • LEAKAGE-FREE • 5-SEED ENSEMBLE</text>
+
+  <!-- Main Title -->
+  <text x="500" y="124" text-anchor="middle" class="title">OULAD Early Warning System</text>
+
+  <!-- Accent Underline -->
+  <rect x="330" y="142" width="340" height="3.5" rx="2" fill="url(#accentGrad)"/>
+
+  <!-- Subtitle -->
+  <text x="500" y="178" text-anchor="middle" class="subtitle">DEEP LEARNING STUDENT RISK PREDICTION &amp; MY STUDY SPACE PORTAL</text>
+
+  <!-- Bottom Wave Accent -->
+  <path d="M 0 230 Q 250 205 500 230 T 1000 230 L 1000 260 L 0 260 Z" fill="url(#accentGrad)" fill-opacity="0.12"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg width="1000" height="150" viewBox="0 0 1000 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="bar4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <style>
+      .label { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #94A3B8; letter-spacing: 0.8px; }
+      .value { font: 800 30px 'Segoe UI', system-ui, sans-serif; fill: #F8FAFC; }
+      .sub { font: 500 12px 'Segoe UI', system-ui, sans-serif; fill: #CBD5E1; }
+      .grow1 { animation: growBar 1.4s ease-out forwards; }
+      @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    </style>
+  </defs>
+
+  <!-- Card 1 -->
+  <rect x="10" y="10" width="230" height="130" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="30" y="38" class="label">RAW VLE INTERACTIONS</text>
+  <text x="30" y="80" class="value">10.65M</text>
+  <text x="30" y="104" class="sub">100% OULAD Dataset</text>
+  <rect x="30" y="118" width="190" height="6" rx="3" fill="#334155"/>
+  <rect x="30" y="118" width="190" height="6" rx="3" fill="url(#bar1)" class="grow1" style="transform-origin: 30px 121px;"/>
+
+  <!-- Card 2 -->
+  <rect x="260" y="10" width="230" height="130" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="280" y="38" class="label">ACTIVE ENROLLMENTS</text>
+  <text x="280" y="80" class="value">29,496</text>
+  <text x="280" y="104" class="sub">26,358 Students • 47.8% Risk</text>
+  <rect x="280" y="118" width="190" height="6" rx="3" fill="#334155"/>
+  <rect x="280" y="118" width="165" height="6" rx="3" fill="url(#bar2)" class="grow1" style="transform-origin: 280px 121px;"/>
+
+  <!-- Card 3 -->
+  <rect x="510" y="10" width="230" height="130" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="530" y="38" class="label">TRAINING RUNS</text>
+  <text x="530" y="80" class="value">120</text>
+  <text x="530" y="104" class="sub">6 Models × 4 Weeks × 5 Seeds</text>
+  <rect x="530" y="118" width="190" height="6" rx="3" fill="#334155"/>
+  <rect x="530" y="118" width="180" height="6" rx="3" fill="url(#bar3)" class="grow1" style="transform-origin: 530px 121px;"/>
+
+  <!-- Card 4 -->
+  <rect x="760" y="10" width="230" height="130" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="780" y="38" class="label">PEAK TEST ROC-AUC</text>
+  <text x="780" y="80" class="value">0.9036</text>
+  <text x="780" y="104" class="sub">Week 20 • MLPLSTM (±0.0017)</text>
+  <rect x="780" y="118" width="190" height="6" rx="3" fill="#334155"/>
+  <rect x="780" y="118" width="172" height="6" rx="3" fill="url(#bar4)" class="grow1" style="transform-origin: 780px 121px;"/>
+</svg>
